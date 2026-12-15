@@ -86,25 +86,29 @@
 
     <!-- ヘッダー（印刷時は非表示） -->
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm no-print">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <div class="flex items-center space-x-3">
-                <div class="bg-blue-600 text-white p-2 rounded-lg shadow-sm">
-                    <i class="fa-solid fa-calendar-check text-xl"></i>
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-2.5 sm:space-x-3 min-w-0">
+                <div class="bg-blue-600 text-white p-2 rounded-lg shadow-sm flex-shrink-0">
+                    <i class="fa-solid fa-calendar-check text-lg sm:text-xl"></i>
                 </div>
-                <div>
-                    <h1 class="text-lg sm:text-xl font-bold text-slate-900 leading-tight">失業保険 就労・活動記録カレンダー</h1>
+                <div class="min-w-0">
+                    <h1 class="text-base sm:text-xl font-bold text-slate-900 leading-tight truncate">失業保険 就労・活動記録カレンダー</h1>
                     <p class="text-xs text-slate-500 hidden sm:block">失業認定申告書の記入サポートツール（自動保存対応）</p>
                 </div>
             </div>
 
-            <div class="flex items-center space-x-2 sm:space-x-3">
-                <button onclick="exportCSV()" class="inline-flex items-center px-3 py-2 border border-slate-300 shadow-sm text-xs sm:text-sm font-medium rounded-lg text-slate-700 bg-white hover:bg-slate-50 transition">
-                    <i class="fa-solid fa-file-csv text-emerald-600 mr-1.5 text-base"></i>
+            <div class="flex items-center space-x-1.5 sm:space-x-2.5 flex-shrink-0">
+                <button onclick="openSettingsModal()" class="inline-flex items-center px-2.5 sm:px-3 py-2 border border-slate-300 shadow-sm text-xs sm:text-sm font-medium rounded-lg text-slate-700 bg-white hover:bg-slate-50 transition" title="よく使う仕事内容の設定">
+                    <i class="fa-solid fa-gear text-slate-600 sm:mr-1.5 text-base"></i>
+                    <span class="hidden sm:inline">設定</span>
+                </button>
+                <button onclick="exportCSV()" class="inline-flex items-center px-2.5 sm:px-3 py-2 border border-slate-300 shadow-sm text-xs sm:text-sm font-medium rounded-lg text-slate-700 bg-white hover:bg-slate-50 transition">
+                    <i class="fa-solid fa-file-csv text-emerald-600 mr-1 sm:mr-1.5 text-base"></i>
                     <span class="hidden sm:inline">CSV出力</span>
                     <span class="sm:hidden">CSV</span>
                 </button>
-                <button onclick="printCalendar()" class="inline-flex items-center px-3 py-2 border border-transparent shadow-sm text-xs sm:text-sm font-medium rounded-lg text-white bg-blue-600 hover:bg-blue-700 transition">
-                    <i class="fa-solid fa-print mr-1.5 text-base"></i>
+                <button onclick="printCalendar()" class="inline-flex items-center px-2.5 sm:px-3 py-2 border border-transparent shadow-sm text-xs sm:text-sm font-medium rounded-lg text-white bg-blue-600 hover:bg-blue-700 transition">
+                    <i class="fa-solid fa-print mr-1 sm:mr-1.5 text-base"></i>
                     <span class="hidden sm:inline">印刷 / PDF保存</span>
                     <span class="sm:hidden">印刷</span>
                 </button>
@@ -120,7 +124,7 @@
             <div class="flex justify-between items-end">
                 <div>
                     <h1 class="text-2xl font-bold">失業認定申告書 補助記録表</h1>
-                    <p class="text-sm text-slate-600 mt-1" id="printPeriodLabel">対象年月: 2026年11月</p>
+                    <p class="text-sm text-slate-600 mt-1" id="printPeriodLabel">対象年月: 2026年12月</p>
                 </div>
                 <div class="text-right text-xs text-slate-500">
                     出力日: <span id="printDateLabel"></span>
@@ -136,7 +140,7 @@
                         <i class="fa-solid fa-chevron-left"></i>
                     </button>
                     <div class="flex items-center space-x-2">
-                        <h2 id="currentMonthDisplay" class="text-xl sm:text-2xl font-bold text-slate-800 tracking-wide">2026年 11月</h2>
+                        <h2 id="currentMonthDisplay" class="text-xl sm:text-2xl font-bold text-slate-800 tracking-wide">2026年 12月</h2>
                         <button onclick="goToToday()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1 rounded-md font-medium transition no-print">今月</button>
                     </div>
                     <button onclick="changeMonth(1)" class="p-2 rounded-lg hover:bg-slate-100 text-slate-600 transition no-print" title="翌月へ">
@@ -168,9 +172,9 @@
                 <div class="flex items-center justify-between mb-2">
                     <h3 class="text-sm font-bold text-slate-700 flex items-center">
                         <i class="fa-solid fa-calculator text-blue-600 mr-1.5"></i>
-                        <span id="summaryMonthTitle">2026年11月</span>の集計（申告書転記用）
+                        <span id="summaryMonthTitle">2026年12月</span>の集計（申告書転記用）
                     </h3>
-                    <span class="text-xs text-slate-400 no-print">※日付をクリックして記録</span>
+                    <span class="text-xs text-slate-400 no-print">※日付をタップして記録</span>
                 </div>
                 
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -196,10 +200,9 @@
                         </div>
                     </div>
                     <div class="bg-blue-50 border border-blue-100 rounded-lg p-2.5">
-                        <div class="text-xs text-blue-700 font-medium">経費合計 / 活動回数</div>
+                        <div class="text-xs text-blue-700 font-medium">経費合計</div>
                         <div class="mt-1 flex items-baseline justify-between">
-                            <span class="text-sm font-bold text-slate-700" id="sumExpense">¥0</span>
-                            <span class="text-xs font-bold text-blue-700" id="sumActivities">活動 0回</span>
+                            <span class="text-lg font-bold text-slate-800" id="sumExpense">¥0</span>
                         </div>
                     </div>
                 </div>
@@ -228,7 +231,7 @@
                     <tr class="bg-slate-100 border-b border-slate-400">
                         <th class="p-1.5 border border-slate-300 w-24">日付</th>
                         <th class="p-1.5 border border-slate-300 w-28">区分</th>
-                        <th class="p-1.5 border border-slate-300 w-20">時間</th>
+                        <th class="p-1.5 border border-slate-300 w-36">仕事内容・時間</th>
                         <th class="p-1.5 border border-slate-300 w-32">収入 (対象日数)</th>
                         <th class="p-1.5 border border-slate-300 w-24">経費</th>
                         <th class="p-1.5 border border-slate-300">活動内容・メモ</th>
@@ -255,7 +258,7 @@
         </div>
     </main>
 
-    <!-- 日付編集モーダル（iPhone Safariで保存ボタンが隠れないレイアウト） -->
+    <!-- 日付編集モーダル -->
     <div id="editModal" class="fixed inset-0 z-50 hidden no-print" aria-labelledby="modal-title" role="dialog" aria-modal="true">
         <div class="fixed inset-0 bg-slate-900/50 transition-opacity" onclick="closeModal()"></div>
 
@@ -268,14 +271,14 @@
                             <span class="bg-blue-100 text-blue-700 p-1.5 rounded-lg">
                                 <i class="fa-regular fa-calendar"></i>
                             </span>
-                            <h3 class="text-base sm:text-lg font-bold text-slate-900" id="modalDateTitle">2026年11月19日 (木)</h3>
+                            <h3 class="text-base sm:text-lg font-bold text-slate-900" id="modalDateTitle">2026年12月14日 (月)</h3>
                         </div>
                         <button type="button" onclick="closeModal()" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
                             <i class="fa-solid fa-xmark text-xl"></i>
                         </button>
                     </div>
 
-                    <!-- モーダルボディ（ここだけスクロール） -->
+                    <!-- モーダルボディ -->
                     <div class="px-4 sm:px-5 py-4 space-y-4 overflow-y-auto flex-1">
                         <input type="hidden" id="selectedDateKey">
 
@@ -316,51 +319,26 @@
                                 </label>
                             </div>
 
-                            <!-- 勤務時間入力エリア（①時間計算 / ②自己計算） -->
+                            <!-- 仕事内容ごとの勤務時間入力エリア -->
                             <div id="workTimeContainer" class="mt-3 p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-3 hidden">
-                                <div class="flex items-center justify-between">
-                                    <span class="text-xs font-bold text-slate-700">勤務時間（①・②どちらか入力した方を反映）</span>
-                                    <span id="calculatedDurationBadge" class="text-xs font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md">
-                                        実働: 0時間0分
-                                    </span>
-                                </div>
-
-                                <!-- ① 開始・終了・休憩から自動計算 -->
-                                <div class="p-2.5 bg-white rounded-lg border border-slate-200 space-y-2">
-                                    <div class="text-xs font-bold text-slate-700">① 時刻と休憩から計算</div>
-                                    <div class="grid grid-cols-3 gap-2">
-                                        <div>
-                                            <label for="workStartTime" class="block text-[11px] text-slate-500 mb-0.5">開始時刻</label>
-                                            <input type="time" id="workStartTime" oninput="calculateFromTimeRange()" class="w-full px-2 py-1.5 border border-slate-300 rounded-lg text-xs sm:text-sm focus:ring-2 focus:ring-blue-500">
-                                        </div>
-                                        <div>
-                                            <label for="workEndTime" class="block text-[11px] text-slate-500 mb-0.5">終了時刻</label>
-                                            <input type="time" id="workEndTime" oninput="calculateFromTimeRange()" class="w-full px-2 py-1.5 border border-slate-300 rounded-lg text-xs sm:text-sm focus:ring-2 focus:ring-blue-500">
-                                        </div>
-                                        <div>
-                                            <label for="workBreakMinutes" class="block text-[11px] text-slate-500 mb-0.5">休憩(分)</label>
-                                            <input type="number" id="workBreakMinutes" min="0" max="720" step="1" placeholder="0" oninput="calculateFromTimeRange()" class="w-full px-2 py-1.5 border border-slate-300 rounded-lg text-xs sm:text-sm focus:ring-2 focus:ring-blue-500 text-right">
-                                        </div>
+                                <div class="flex items-center justify-between flex-wrap gap-1">
+                                    <span class="text-xs font-bold text-slate-700">仕事内容ごとの実働時間</span>
+                                    <div class="flex items-center space-x-2">
+                                        <button type="button" onclick="openSettingsModal()" class="text-[11px] text-slate-500 hover:text-blue-600 underline">
+                                            <i class="fa-solid fa-gear mr-0.5"></i>選択肢を編集
+                                        </button>
+                                        <span id="calculatedDurationBadge" class="text-xs font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md">
+                                            合計: 0時間0分
+                                        </span>
                                     </div>
                                 </div>
 
-                                <!-- ② 自己計算で何時間何分を直接入力 -->
-                                <div class="p-2.5 bg-white rounded-lg border border-slate-200 space-y-2">
-                                    <div class="text-xs font-bold text-slate-700">② 自己計算で直接入力（時間・分）</div>
-                                    <div class="flex items-center space-x-3">
-                                        <div class="flex items-center space-x-1.5 flex-1">
-                                            <input type="number" id="manualHours" min="0" max="24" step="1" placeholder="0" oninput="calculateFromManualHM()" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 text-right">
-                                            <span class="text-xs text-slate-600 font-medium whitespace-nowrap">時間</span>
-                                        </div>
-                                        <div class="flex items-center space-x-1.5 flex-1">
-                                            <input type="number" id="manualMinutes" min="0" max="59" step="1" placeholder="0" oninput="calculateFromManualHM()" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 text-right">
-                                            <span class="text-xs text-slate-600 font-medium whitespace-nowrap">分</span>
-                                        </div>
-                                    </div>
-                                </div>
+                                <!-- 仕事内容明細リスト（動的追加） -->
+                                <div id="workEntriesList" class="space-y-3"></div>
 
-                                <!-- 内部保持用の実働時間（時間単位・小数） -->
-                                <input type="hidden" id="workHours" value="">
+                                <button type="button" onclick="addWorkEntryRow()" class="w-full py-2 border border-dashed border-blue-300 bg-blue-50/50 hover:bg-blue-50 text-blue-700 rounded-lg text-xs font-bold transition flex items-center justify-center">
+                                    <i class="fa-solid fa-plus mr-1.5"></i>別の仕事内容を追加する
+                                </button>
                             </div>
                         </div>
 
@@ -431,14 +409,64 @@
         </div>
     </div>
 
+    <!-- 設定モーダル（よく使う仕事内容の登録・管理） -->
+    <div id="settingsModal" class="fixed inset-0 z-[60] hidden no-print" aria-labelledby="settings-modal-title" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-slate-900/50 transition-opacity" onclick="closeSettingsModal()"></div>
+
+        <div class="relative z-10 flex items-end sm:items-center justify-center w-full h-[100dvh] sm:h-auto sm:min-h-screen p-2 sm:p-4 pointer-events-none">
+            <div class="pointer-events-auto bg-white rounded-2xl text-left overflow-hidden shadow-xl w-full sm:max-w-md max-h-[88dvh] flex flex-col border border-slate-200">
+                <!-- ヘッダー -->
+                <div class="bg-slate-50 px-4 sm:px-5 py-3.5 border-b border-slate-200 flex items-center justify-between flex-shrink-0">
+                    <div class="flex items-center space-x-2">
+                        <span class="bg-slate-200 text-slate-700 p-1.5 rounded-lg">
+                            <i class="fa-solid fa-gear"></i>
+                        </span>
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900">設定：よく使う仕事内容</h3>
+                    </div>
+                    <button type="button" onclick="closeSettingsModal()" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+
+                <!-- ボディ -->
+                <div class="px-4 sm:px-5 py-4 space-y-4 overflow-y-auto flex-1">
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        ここで登録した仕事内容が、記録画面のプルダウンから選べるようになります。
+                    </p>
+
+                    <!-- 新規追加フォーム -->
+                    <div class="flex space-x-2">
+                        <input type="text" id="newWorkCategoryInput" placeholder="例: データ入力、ハンドメイド制作" class="flex-1 px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500" onkeydown="if(event.key==='Enter'){event.preventDefault();addWorkCategory();}">
+                        <button type="button" onclick="addWorkCategory()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-bold whitespace-nowrap transition">
+                            追加
+                        </button>
+                    </div>
+
+                    <!-- 登録済みリスト -->
+                    <div id="workCategoriesList" class="space-y-2"></div>
+                </div>
+
+                <!-- フッター -->
+                <div class="bg-slate-50 px-4 sm:px-5 py-3 border-t border-slate-200 flex items-center justify-between flex-shrink-0" style="padding-bottom: max(0.75rem, env(safe-area-inset-bottom));">
+                    <button type="button" onclick="resetDefaultWorkCategories()" class="text-xs text-slate-500 hover:text-slate-700 underline">
+                        初期リストに戻す
+                    </button>
+                    <button type="button" onclick="closeSettingsModal()" class="px-5 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-lg text-sm font-bold transition">
+                        完了
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- トースト通知 -->
-    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-800 text-white px-4 py-3 rounded-xl shadow-lg flex items-center space-x-2.5 text-sm no-print">
+    <div id="toast" class="fixed bottom-5 right-5 z-[70] transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-800 text-white px-4 py-3 rounded-xl shadow-lg flex items-center space-x-2.5 text-sm no-print">
         <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400"></i>
         <span id="toastMessage">保存しました</span>
     </div>
 
     <!-- 確認ダイアログ -->
-    <div id="confirmDialog" class="fixed inset-0 z-50 hidden overflow-y-auto no-print">
+    <div id="confirmDialog" class="fixed inset-0 z-[70] hidden overflow-y-auto no-print">
         <div class="flex items-center justify-center min-h-screen px-4">
             <div class="fixed inset-0 bg-slate-900 bg-opacity-50" onclick="closeConfirmDialog()"></div>
             <div class="bg-white rounded-2xl max-w-sm w-full p-6 relative z-10 shadow-xl border border-slate-200">
@@ -454,15 +482,151 @@
 
     <script>
         const STORAGE_KEY = 'unemployment_insurance_calendar_v1';
+        const CATEGORIES_STORAGE_KEY = 'unemployment_insurance_work_categories_v1';
+        const DEFAULT_WORK_CATEGORIES = ['データ入力', 'ハンドメイド制作', '在宅ワーク', '事務・軽作業', 'その他'];
+
         let currentDate = new Date();
         let records = {};
+        let workCategories = [];
         const WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
 
         document.addEventListener('DOMContentLoaded', () => {
+            loadWorkCategories();
             loadRecords();
             renderCalendar();
         });
 
+        // ==========================================
+        // 仕事内容カテゴリの読み込み・保存・設定画面
+        // ==========================================
+        function loadWorkCategories() {
+            try {
+                const saved = localStorage.getItem(CATEGORIES_STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        workCategories = parsed;
+                        return;
+                    }
+                }
+            } catch (e) {
+                console.error('仕事内容リストの読み込みに失敗:', e);
+            }
+            workCategories = [...DEFAULT_WORK_CATEGORIES];
+        }
+
+        function persistWorkCategories() {
+            try {
+                localStorage.setItem(CATEGORIES_STORAGE_KEY, JSON.stringify(workCategories));
+            } catch (e) {
+                console.error('仕事内容リストの保存に失敗:', e);
+            }
+        }
+
+        function openSettingsModal() {
+            renderWorkCategoriesList();
+            document.getElementById('settingsModal').classList.remove('hidden');
+        }
+
+        function closeSettingsModal() {
+            document.getElementById('settingsModal').classList.add('hidden');
+            // 日付編集モーダルが開いている場合はプルダウンの選択肢を更新
+            if (!document.getElementById('editModal').classList.contains('hidden')) {
+                refreshAllCategorySelects();
+            }
+        }
+
+        function renderWorkCategoriesList() {
+            const container = document.getElementById('workCategoriesList');
+            container.innerHTML = '';
+
+            if (workCategories.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">登録されている仕事内容はありません</p>`;
+                return;
+            }
+
+            workCategories.forEach((cat, idx) => {
+                const row = document.createElement('div');
+                row.className = 'flex items-center justify-between bg-slate-50 border border-slate-200 rounded-lg px-3 py-2';
+                row.innerHTML = `
+                    <span class="text-sm font-medium text-slate-800 truncate pr-2">${escapeHtml(cat)}</span>
+                    <div class="flex items-center space-x-1 flex-shrink-0">
+                        <button type="button" onclick="moveWorkCategory(${idx}, -1)" class="p-1 text-slate-400 hover:text-slate-700 disabled:opacity-30" ${idx === 0 ? 'disabled' : ''} title="上へ">
+                            <i class="fa-solid fa-arrow-up text-xs"></i>
+                        </button>
+                        <button type="button" onclick="moveWorkCategory(${idx}, 1)" class="p-1 text-slate-400 hover:text-slate-700 disabled:opacity-30" ${idx === workCategories.length - 1 ? 'disabled' : ''} title="下へ">
+                            <i class="fa-solid fa-arrow-down text-xs"></i>
+                        </button>
+                        <button type="button" onclick="deleteWorkCategory(${idx})" class="p-1 text-red-400 hover:text-red-600 ml-1" title="削除">
+                            <i class="fa-regular fa-trash-can text-sm"></i>
+                        </button>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        function addWorkCategory() {
+            const input = document.getElementById('newWorkCategoryInput');
+            const val = input.value.trim();
+            if (!val) return;
+            if (workCategories.includes(val)) {
+                showToast('すでに登録されています', 'error');
+                return;
+            }
+            workCategories.push(val);
+            persistWorkCategories();
+            input.value = '';
+            renderWorkCategoriesList();
+            showToast(`「${val}」を追加しました`, 'success');
+        }
+
+        function deleteWorkCategory(index) {
+            workCategories.splice(index, 1);
+            persistWorkCategories();
+            renderWorkCategoriesList();
+        }
+
+        function moveWorkCategory(index, delta) {
+            const target = index + delta;
+            if (target < 0 || target >= workCategories.length) return;
+            const temp = workCategories[index];
+            workCategories[index] = workCategories[target];
+            workCategories[target] = temp;
+            persistWorkCategories();
+            renderWorkCategoriesList();
+        }
+
+        function resetDefaultWorkCategories() {
+            workCategories = [...DEFAULT_WORK_CATEGORIES];
+            persistWorkCategories();
+            renderWorkCategoriesList();
+            showToast('初期リストに戻しました', 'success');
+        }
+
+        function refreshAllCategorySelects() {
+            document.querySelectorAll('.work-entry-category').forEach(select => {
+                const currentVal = select.value;
+                select.innerHTML = buildCategoryOptionsHtml(currentVal);
+            });
+        }
+
+        function buildCategoryOptionsHtml(selectedValue = '') {
+            let options = `<option value="">-- 仕事内容を選択 --</option>`;
+            const list = [...workCategories];
+            if (selectedValue && !list.includes(selectedValue)) {
+                list.push(selectedValue);
+            }
+            list.forEach(cat => {
+                const sel = cat === selectedValue ? 'selected' : '';
+                options += `<option value="${escapeHtml(cat)}" ${sel}>${escapeHtml(cat)}</option>`;
+            });
+            return options;
+        }
+
+        // ==========================================
+        // 記録データの読み込み・保存
+        // ==========================================
         function loadRecords() {
             try {
                 const saved = localStorage.getItem(STORAGE_KEY);
@@ -498,6 +662,9 @@
             return `${h}h${m}m`;
         }
 
+        // ==========================================
+        // カレンダー描画
+        // ==========================================
         function renderCalendar() {
             const year = currentDate.getFullYear();
             const month = currentDate.getMonth();
@@ -584,6 +751,17 @@
                     const hLabel = record.workHours ? ` (${formatHoursDisplay(record.workHours)})` : '';
                     items.push(`<div class="text-[10px] sm:text-xs bg-amber-100 text-amber-800 border border-amber-200 rounded px-1 py-0.5 font-bold truncate">内職4h-${hLabel}</div>`);
                 }
+
+                // 仕事内容のタグ表示（複数ある場合はまとめて表示）
+                if (Array.isArray(record.workEntries) && record.workEntries.length > 0) {
+                    const names = record.workEntries
+                        .map(e => e.category)
+                        .filter(Boolean);
+                    if (names.length > 0) {
+                        items.push(`<div class="text-[10px] bg-slate-100 text-slate-700 rounded px-1 py-0.5 truncate">${escapeHtml(names.join('・'))}</div>`);
+                    }
+                }
+
                 if (Number(record.incomeAmount) > 0) {
                     items.push(`<div class="text-[10px] bg-slate-100 text-slate-700 rounded px-1 py-0.5 truncate">¥${Number(record.incomeAmount).toLocaleString()}</div>`);
                 }
@@ -611,7 +789,7 @@
             let over4Days = 0, over4Hours = 0;
             let under4Days = 0, under4Hours = 0;
             let totalIncome = 0, totalIncomeDays = 0;
-            let totalExpense = 0, activityCount = 0;
+            let totalExpense = 0;
 
             Object.entries(records).forEach(([key, rec]) => {
                 if (!key.startsWith(prefix)) return;
@@ -625,9 +803,6 @@
                 totalIncome += Number(rec.incomeAmount || 0);
                 totalIncomeDays += Number(rec.incomeDays || 0);
                 totalExpense += Number(rec.expenseAmount || 0);
-                if (rec.activityMemo && rec.activityMemo.trim()) {
-                    activityCount += 1;
-                }
             });
 
             document.getElementById('sumOver4Days').textContent = over4Days;
@@ -637,7 +812,6 @@
             document.getElementById('sumIncome').textContent = `¥${totalIncome.toLocaleString()}`;
             document.getElementById('sumIncomeDays').textContent = `(${totalIncomeDays}日分)`;
             document.getElementById('sumExpense').textContent = `¥${totalExpense.toLocaleString()}`;
-            document.getElementById('sumActivities').textContent = `活動 ${activityCount}回`;
         }
 
         function updatePrintDetailTable(year, month) {
@@ -661,7 +835,21 @@
                 if (rec.workType === 'over4') typeText = (typeText === '-' ? '' : typeText + ' / ') + '4時間以上';
                 if (rec.workType === 'under4') typeText = (typeText === '-' ? '' : typeText + ' / ') + '4時間未満';
 
-                const hoursText = rec.workHours ? formatHoursDisplay(rec.workHours) : '-';
+                let workDetailText = '-';
+                if (Array.isArray(rec.workEntries) && rec.workEntries.length > 0) {
+                    const parts = rec.workEntries.map(e => {
+                        const cat = e.category || '作業';
+                        const hStr = e.hours ? formatHoursDisplay(e.hours) : '';
+                        return hStr ? `${cat}(${hStr})` : cat;
+                    });
+                    if (rec.workHours) {
+                        parts.push(`計:${formatHoursDisplay(rec.workHours)}`);
+                    }
+                    workDetailText = parts.join(' / ');
+                } else if (rec.workHours) {
+                    workDetailText = formatHoursDisplay(rec.workHours);
+                }
+
                 const incomeText = Number(rec.incomeAmount) > 0
                     ? `¥${Number(rec.incomeAmount).toLocaleString()} (${Number(rec.incomeDays || 0)}日分)`
                     : '-';
@@ -673,7 +861,7 @@
                 tr.innerHTML = `
                     <td class="p-1.5 border border-slate-300">${m}/${d} (${dow})</td>
                     <td class="p-1.5 border border-slate-300">${escapeHtml(typeText)}</td>
-                    <td class="p-1.5 border border-slate-300">${escapeHtml(hoursText)}</td>
+                    <td class="p-1.5 border border-slate-300">${escapeHtml(workDetailText)}</td>
                     <td class="p-1.5 border border-slate-300">${escapeHtml(incomeText)}</td>
                     <td class="p-1.5 border border-slate-300">${escapeHtml(expenseText)}</td>
                     <td class="p-1.5 border border-slate-300">${escapeHtml(rec.activityMemo || '')}</td>
@@ -693,7 +881,7 @@
         }
 
         // ==========================================
-        // モーダル & 勤務時間計算ロジック
+        // モーダル & 仕事内容ごとの勤務時間計算
         // ==========================================
         function openModal(dateKey) {
             const [y, m, d] = dateKey.split('-').map(Number);
@@ -709,24 +897,31 @@
                 radio.checked = (radio.value === workType);
             });
 
-            // 勤務時間関連フィールドの復元
-            document.getElementById('workStartTime').value = rec.workStartTime || '';
-            document.getElementById('workEndTime').value = rec.workEndTime || '';
-            document.getElementById('workBreakMinutes').value = rec.workBreakMinutes !== undefined && rec.workBreakMinutes !== '' ? rec.workBreakMinutes : '';
+            // 仕事内容ごとの明細行を構築
+            const entriesList = document.getElementById('workEntriesList');
+            entriesList.innerHTML = '';
 
-            const savedHours = rec.workHours !== undefined && rec.workHours !== '' ? Number(rec.workHours) : null;
-            document.getElementById('workHours').value = savedHours !== null ? savedHours : '';
-
-            if (savedHours !== null && !isNaN(savedHours)) {
-                const totalMins = Math.max(0, Math.round(savedHours * 60));
-                document.getElementById('manualHours').value = Math.floor(totalMins / 60);
-                document.getElementById('manualMinutes').value = totalMins % 60;
-                updateDurationBadge(totalMins);
+            if (Array.isArray(rec.workEntries) && rec.workEntries.length > 0) {
+                rec.workEntries.forEach(entry => {
+                    addWorkEntryRow(entry);
+                });
+            } else if (rec.workHours !== undefined && rec.workHours !== null && rec.workHours !== '') {
+                // 既存の単一データ形式からの自動引き継ぎ
+                const totalMins = Math.max(0, Math.round(Number(rec.workHours) * 60));
+                addWorkEntryRow({
+                    category: '',
+                    startTime: rec.workStartTime || '',
+                    endTime: rec.workEndTime || '',
+                    breakMinutes: rec.workBreakMinutes || '',
+                    manualHours: Math.floor(totalMins / 60),
+                    manualMinutes: totalMins % 60,
+                    hours: Number(rec.workHours)
+                });
             } else {
-                document.getElementById('manualHours').value = '';
-                document.getElementById('manualMinutes').value = '';
-                updateDurationBadge(0);
+                addWorkEntryRow();
             }
+
+            recalculateTotalWorkHours();
 
             document.getElementById('incomeAmount').value = rec.incomeAmount || '';
             document.getElementById('incomeDays').value = rec.incomeDays || '';
@@ -749,59 +944,156 @@
             container.classList.toggle('hidden', selected === 'none');
         }
 
-        // ① 開始時刻・終了時刻・休憩(分) から自動計算して ② と内部値に反映
-        function calculateFromTimeRange() {
-            const startVal = document.getElementById('workStartTime').value;
-            const endVal = document.getElementById('workEndTime').value;
-            const breakVal = Number(document.getElementById('workBreakMinutes').value || 0);
+        function addWorkEntryRow(data = {}) {
+            const list = document.getElementById('workEntriesList');
+            const row = document.createElement('div');
+            row.className = 'work-entry-row p-2.5 bg-white rounded-lg border border-slate-200 space-y-2 relative';
 
-            if (!startVal || !endVal) {
-                return;
+            const catVal = data.category || '';
+            const startVal = data.startTime || '';
+            const endVal = data.endTime || '';
+            const breakVal = data.breakMinutes !== undefined && data.breakMinutes !== '' ? data.breakMinutes : '';
+
+            let hVal = '';
+            let mVal = '';
+            if (data.manualHours !== undefined && data.manualHours !== '') {
+                hVal = data.manualHours;
+                mVal = data.manualMinutes !== undefined ? data.manualMinutes : 0;
+            } else if (data.hours !== undefined && data.hours !== null && data.hours !== '') {
+                const totalMins = Math.max(0, Math.round(Number(data.hours) * 60));
+                hVal = Math.floor(totalMins / 60);
+                mVal = totalMins % 60;
             }
 
-            const [sh, sm] = startVal.split(':').map(Number);
-            const [eh, em] = endVal.split(':').map(Number);
+            row.innerHTML = `
+                <div class="flex items-center space-x-2">
+                    <select class="work-entry-category flex-1 px-2.5 py-1.5 bg-slate-50 border border-slate-300 rounded-lg text-xs sm:text-sm font-medium text-slate-800 focus:ring-2 focus:ring-blue-500">
+                        ${buildCategoryOptionsHtml(catVal)}
+                    </select>
+                    <span class="work-entry-subtotal text-[11px] font-bold text-slate-600 bg-slate-100 px-2 py-1 rounded whitespace-nowrap">0h</span>
+                    <button type="button" onclick="removeWorkEntryRow(this)" class="text-slate-400 hover:text-red-500 p-1" title="この行を削除">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
 
-            let startTotal = sh * 60 + sm;
-            let endTotal = eh * 60 + em;
-            if (endTotal < startTotal) {
-                endTotal += 24 * 60; // 日跨ぎ対応
-            }
+                <!-- ① 時刻と休憩から計算 -->
+                <div class="grid grid-cols-3 gap-1.5">
+                    <div>
+                        <label class="block text-[10px] text-slate-500 mb-0.5">開始時刻</label>
+                        <input type="time" value="${escapeHtml(startVal)}" oninput="onEntryTimeRangeInput(this)" class="work-entry-start w-full px-1.5 py-1 border border-slate-300 rounded text-xs focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] text-slate-500 mb-0.5">終了時刻</label>
+                        <input type="time" value="${escapeHtml(endVal)}" oninput="onEntryTimeRangeInput(this)" class="work-entry-end w-full px-1.5 py-1 border border-slate-300 rounded text-xs focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] text-slate-500 mb-0.5">休憩(分)</label>
+                        <input type="number" min="0" max="720" step="1" placeholder="0" value="${escapeHtml(breakVal)}" oninput="onEntryTimeRangeInput(this)" class="work-entry-break w-full px-1.5 py-1 border border-slate-300 rounded text-xs focus:ring-2 focus:ring-blue-500 text-right">
+                    </div>
+                </div>
 
-            const workTotalMinutes = Math.max(0, (endTotal - startTotal) - Math.max(0, breakVal));
-            const h = Math.floor(workTotalMinutes / 60);
-            const m = workTotalMinutes % 60;
+                <!-- ② 自己計算で直接入力 -->
+                <div class="flex items-center space-x-2 pt-1 border-t border-slate-100">
+                    <span class="text-[11px] text-slate-500 whitespace-nowrap">または直接入力:</span>
+                    <div class="flex items-center space-x-1 flex-1">
+                        <input type="number" min="0" max="24" step="1" placeholder="0" value="${escapeHtml(hVal)}" oninput="onEntryManualHMInput(this)" class="work-entry-hours w-full px-2 py-1 border border-slate-300 rounded text-xs focus:ring-2 focus:ring-blue-500 text-right">
+                        <span class="text-[11px] text-slate-600">時間</span>
+                    </div>
+                    <div class="flex items-center space-x-1 flex-1">
+                        <input type="number" min="0" max="59" step="1" placeholder="0" value="${escapeHtml(mVal)}" oninput="onEntryManualHMInput(this)" class="work-entry-minutes w-full px-2 py-1 border border-slate-300 rounded text-xs focus:ring-2 focus:ring-blue-500 text-right">
+                        <span class="text-[11px] text-slate-600">分</span>
+                    </div>
+                </div>
+            `;
 
-            document.getElementById('manualHours').value = h;
-            document.getElementById('manualMinutes').value = m;
-            document.getElementById('workHours').value = (workTotalMinutes / 60).toFixed(4).replace(/\.?0+$/, '');
-            updateDurationBadge(workTotalMinutes);
+            list.appendChild(row);
+            updateRowSubtotal(row);
+            recalculateTotalWorkHours();
         }
 
-        // ② 自己計算（何時間・何分）の直接入力から内部値に反映
-        function calculateFromManualHM() {
-            const hRaw = document.getElementById('manualHours').value;
-            const mRaw = document.getElementById('manualMinutes').value;
-
-            if (hRaw === '' && mRaw === '') {
-                document.getElementById('workHours').value = '';
-                updateDurationBadge(0);
-                return;
+        function removeWorkEntryRow(btn) {
+            const list = document.getElementById('workEntriesList');
+            const row = btn.closest('.work-entry-row');
+            if (list.querySelectorAll('.work-entry-row').length <= 1) {
+                // 最後の1行は中身をリセット
+                row.querySelector('.work-entry-category').value = '';
+                row.querySelector('.work-entry-start').value = '';
+                row.querySelector('.work-entry-end').value = '';
+                row.querySelector('.work-entry-break').value = '';
+                row.querySelector('.work-entry-hours').value = '';
+                row.querySelector('.work-entry-minutes').value = '';
+                updateRowSubtotal(row);
+            } else {
+                row.remove();
             }
-
-            const h = Math.max(0, Number(hRaw || 0));
-            const m = Math.max(0, Number(mRaw || 0));
-            const totalMinutes = h * 60 + m;
-
-            document.getElementById('workHours').value = (totalMinutes / 60).toFixed(4).replace(/\.?0+$/, '');
-            updateDurationBadge(totalMinutes);
+            recalculateTotalWorkHours();
         }
 
-        function updateDurationBadge(totalMinutes) {
-            const mins = Math.max(0, Math.round(Number(totalMinutes || 0)));
+        function onEntryTimeRangeInput(inputEl) {
+            const row = inputEl.closest('.work-entry-row');
+            const startVal = row.querySelector('.work-entry-start').value;
+            const endVal = row.querySelector('.work-entry-end').value;
+            const breakVal = Number(row.querySelector('.work-entry-break').value || 0);
+
+            if (startVal && endVal) {
+                const [sh, sm] = startVal.split(':').map(Number);
+                const [eh, em] = endVal.split(':').map(Number);
+                let startTotal = sh * 60 + sm;
+                let endTotal = eh * 60 + em;
+                if (endTotal < startTotal) {
+                    endTotal += 24 * 60;
+                }
+                const workMins = Math.max(0, (endTotal - startTotal) - Math.max(0, breakVal));
+                row.querySelector('.work-entry-hours').value = Math.floor(workMins / 60);
+                row.querySelector('.work-entry-minutes').value = workMins % 60;
+            }
+            updateRowSubtotal(row);
+            recalculateTotalWorkHours();
+        }
+
+        function onEntryManualHMInput(inputEl) {
+            const row = inputEl.closest('.work-entry-row');
+            updateRowSubtotal(row);
+            recalculateTotalWorkHours();
+        }
+
+        function getRowMinutes(row) {
+            const hRaw = row.querySelector('.work-entry-hours').value;
+            const mRaw = row.querySelector('.work-entry-minutes').value;
+            if (hRaw !== '' || mRaw !== '') {
+                return Math.max(0, Number(hRaw || 0)) * 60 + Math.max(0, Number(mRaw || 0));
+            }
+            const startVal = row.querySelector('.work-entry-start').value;
+            const endVal = row.querySelector('.work-entry-end').value;
+            const breakVal = Number(row.querySelector('.work-entry-break').value || 0);
+            if (startVal && endVal) {
+                const [sh, sm] = startVal.split(':').map(Number);
+                const [eh, em] = endVal.split(':').map(Number);
+                let startTotal = sh * 60 + sm;
+                let endTotal = eh * 60 + em;
+                if (endTotal < startTotal) endTotal += 24 * 60;
+                return Math.max(0, (endTotal - startTotal) - Math.max(0, breakVal));
+            }
+            return 0;
+        }
+
+        function updateRowSubtotal(row) {
+            const mins = getRowMinutes(row);
             const h = Math.floor(mins / 60);
             const m = mins % 60;
-            document.getElementById('calculatedDurationBadge').textContent = `実働: ${h}時間${m}分`;
+            const label = m === 0 ? `${h}h` : `${h}h${m}m`;
+            row.querySelector('.work-entry-subtotal').textContent = label;
+        }
+
+        function recalculateTotalWorkHours() {
+            let totalMins = 0;
+            document.querySelectorAll('#workEntriesList .work-entry-row').forEach(row => {
+                totalMins += getRowMinutes(row);
+            });
+            const h = Math.floor(totalMins / 60);
+            const m = totalMins % 60;
+            document.getElementById('calculatedDurationBadge').textContent = `合計: ${h}時間${m}分`;
+            return totalMins;
         }
 
         function appendActivityTag(tagText) {
@@ -819,26 +1111,37 @@
             const isCertDay = document.getElementById('isCertDay').checked;
             const workType = document.querySelector('input[name="workType"]:checked')?.value || 'none';
 
-            // 保存直前にも入力状態を確実に反映
-            const startVal = document.getElementById('workStartTime').value;
-            const endVal = document.getElementById('workEndTime').value;
-            const hRaw = document.getElementById('manualHours').value;
-            const mRaw = document.getElementById('manualMinutes').value;
-            const hiddenHoursRaw = document.getElementById('workHours').value;
+            let workEntries = [];
+            let totalMinutes = 0;
 
-            let finalWorkHours = null;
             if (workType !== 'none') {
-                if (hRaw !== '' || mRaw !== '') {
-                    const totalMins = Math.max(0, Number(hRaw || 0)) * 60 + Math.max(0, Number(mRaw || 0));
-                    finalWorkHours = Number((totalMins / 60).toFixed(4));
-                } else if (startVal && endVal) {
-                    calculateFromTimeRange();
-                    const updated = document.getElementById('workHours').value;
-                    finalWorkHours = updated !== '' ? Number(updated) : null;
-                } else if (hiddenHoursRaw !== '') {
-                    finalWorkHours = Number(hiddenHoursRaw);
-                }
+                document.querySelectorAll('#workEntriesList .work-entry-row').forEach(row => {
+                    const category = row.querySelector('.work-entry-category').value;
+                    const startTime = row.querySelector('.work-entry-start').value;
+                    const endTime = row.querySelector('.work-entry-end').value;
+                    const breakMinutes = row.querySelector('.work-entry-break').value;
+                    const hRaw = row.querySelector('.work-entry-hours').value;
+                    const mRaw = row.querySelector('.work-entry-minutes').value;
+                    const mins = getRowMinutes(row);
+
+                    if (category || startTime || endTime || mins > 0) {
+                        totalMinutes += mins;
+                        workEntries.push({
+                            category,
+                            startTime,
+                            endTime,
+                            breakMinutes,
+                            manualHours: hRaw,
+                            manualMinutes: mRaw,
+                            hours: Number((mins / 60).toFixed(4))
+                        });
+                    }
+                });
             }
+
+            const finalWorkHours = workType !== 'none' && totalMinutes > 0
+                ? Number((totalMinutes / 60).toFixed(4))
+                : null;
 
             const incomeAmount = document.getElementById('incomeAmount').value !== '' ? Number(document.getElementById('incomeAmount').value) : 0;
             const incomeDays = document.getElementById('incomeDays').value !== '' ? Number(document.getElementById('incomeDays').value) : 0;
@@ -860,10 +1163,8 @@
                 records[dateKey] = {
                     isCertDay,
                     workType,
-                    workHours: workType !== 'none' ? finalWorkHours : null,
-                    workStartTime: workType !== 'none' ? startVal : '',
-                    workEndTime: workType !== 'none' ? endVal : '',
-                    workBreakMinutes: workType !== 'none' ? document.getElementById('workBreakMinutes').value : '',
+                    workHours: finalWorkHours,
+                    workEntries: workType !== 'none' ? workEntries : [],
                     incomeAmount,
                     incomeDays,
                     expenseAmount,
@@ -895,7 +1196,7 @@
             const month = currentDate.getMonth() + 1;
             const prefix = `${year}-${String(month).padStart(2, '0')}-`;
 
-            const rows = [['日付', '曜日', '認定日', '就労区分', '労働時間(h)', '収入(円)', '収入対象日数', '経費(円)', '求職活動・メモ']];
+            const rows = [['日付', '曜日', '認定日', '就労区分', '仕事内容・内訳', '合計労働時間(h)', '収入(円)', '収入対象日数', '経費(円)', '求職活動・メモ']];
             const keys = Object.keys(records).filter(k => k.startsWith(prefix)).sort();
 
             keys.forEach(key => {
@@ -903,11 +1204,20 @@
                 const [y, m, d] = key.split('-').map(Number);
                 const dow = WEEKDAYS[new Date(y, m - 1, d).getDay()];
                 const workLabel = rec.workType === 'over4' ? '4時間以上' : rec.workType === 'under4' ? '4時間未満' : 'なし';
+
+                let detailStr = '';
+                if (Array.isArray(rec.workEntries) && rec.workEntries.length > 0) {
+                    detailStr = rec.workEntries
+                        .map(e => `${e.category || '作業'}:${formatHoursDisplay(e.hours)}`)
+                        .join(' / ');
+                }
+
                 rows.push([
                     key,
                     dow,
                     rec.isCertDay ? '○' : '',
                     workLabel,
+                    detailStr,
                     rec.workHours ?? '',
                     rec.incomeAmount ?? 0,
                     rec.incomeDays ?? 0,
